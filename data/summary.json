@@ -1,0 +1,30 @@
+{
+  "source_file": "F:\\博二\\毕业要求\\关于公布经济与管理学科博士学位标准及学术成果规定的通知（2025）.tex",
+  "raw_entry_count": 2023,
+  "unique_entity_count": 961,
+  "duplicate_group_count": 683,
+  "discipline_counts": {
+    "工商管理学": 555,
+    "应用经济学": 804,
+    "管理科学与工程": 664
+  },
+  "appendix_counts": {
+    "工商管理学-附表1": 42,
+    "工商管理学-附表2": 95,
+    "工商管理学-附表3": 316,
+    "工商管理学-附表4": 8,
+    "工商管理学-附表5": 94,
+    "应用经济学-附表1": 87,
+    "应用经济学-附表2": 579,
+    "应用经济学-附表3": 138,
+    "管理科学与工程-附表1": 83,
+    "管理科学与工程-附表2": 555,
+    "管理科学与工程-附表3": 26
+  },
+  "cross_discipline_duplicates": 681,
+  "cross_appendix_duplicates": 682,
+  "researched_entity_count": 961,
+  "missing_entity_count": 0,
+  "source_conflict_entity_count": 287,
+  "same_discipline_conflict_count": 12
+}

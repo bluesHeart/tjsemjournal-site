@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>经管博士投刊检索</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Tongji SEM</p>
+          <h1>经管博士投刊检索</h1>
+          <p class="lede">先确认毕业口径，再比较时间和成本。</p>
+        </div>
+        <div class="hero-metrics" id="hero-metrics"></div>
+      </section>
+
+      <section class="panel shortcut-panel">
+        <div class="panel-head">
+          <h2>快捷筛选</h2>
+          <p>一键收紧</p>
+        </div>
+        <div class="guide-grid">
+          <button class="guide-card" data-preset="graduate_fast">
+            <strong>快毕业</strong>
+            <span>只看主榜</span>
+          </button>
+          <button class="guide-card" data-preset="finance_fast">
+            <strong>金融快毕业</strong>
+            <span>金融 + 主榜</span>
+          </button>
+          <button class="guide-card" data-preset="low_cost">
+            <strong>低费用</strong>
+            <span>按费用排</span>
+          </button>
+          <button class="guide-card" data-preset="review_only">
+            <strong>有外审时间</strong>
+            <span>按外审排</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel search-panel">
+        <label class="big-search-wrap">
+          <span>搜索</span>
+          <input id="search-input" type="search" placeholder="期刊 / 金融 / 预测 / 审稿快 / 低费用 / 附表2" />
+        </label>
+        <div class="search-hints" id="search-hints"></div>
+      </section>
+
+      <section class="control-strip">
+        <label class="filter-wrap">
+          <span>学科</span>
+          <select id="discipline-filter">
+            <option value="">全部</option>
+          </select>
+        </label>
+        <label class="filter-wrap">
+          <span>排序</span>
+          <select id="sort-filter">
+            <option value="easy_fast_cheap">低难度 + 快 + 低成本</option>
+            <option value="graduation">毕业优先</option>
+            <option value="finance">金融毕业优先</option>
+            <option value="review">外审时间升序</option>
+            <option value="fee">费用升序</option>
+            <option value="difficulty">难度升序</option>
+          </select>
+        </label>
+        <label class="filter-wrap">
+          <span>时间状态</span>
+          <select id="timing-filter">
+            <option value="">全部</option>
+            <option value="review_known">有外审后决定</option>
+            <option value="first_only">仅首个决定</option>
+            <option value="accept_only">仅录用时间</option>
+            <option value="fully_missing">时间未公开</option>
+          </select>
+        </label>
+        <label class="filter-wrap">
+          <span>方向</span>
+          <select id="topic-filter">
+            <option value="">全部</option>
+            <option value="finance">金融</option>
+            <option value="forecast">预测</option>
+            <option value="econ">经济 / 计量</option>
+            <option value="om">运筹 / 优化</option>
+            <option value="data">数据 / 算法</option>
+          </select>
+        </label>
+        <label class="filter-wrap">
+          <span>出处等级</span>
+          <select id="appendix-filter">
+            <option value="">全部</option>
+          </select>
+        </label>
+        <label class="filter-wrap">
+          <span>最高难度</span>
+          <select id="difficulty-filter">
+            <option value="">不限</option>
+            <option value="4">4 以下</option>
+            <option value="5">5 以下</option>
+            <option value="6">6 以下</option>
+            <option value="7">7 以下</option>
+          </select>
+        </label>
+        <label class="filter-wrap">
+          <span>最快外审</span>
+          <select id="review-max-filter">
+            <option value="">不限</option>
+            <option value="1">1 月内</option>
+            <option value="2">2 月内</option>
+            <option value="3">3 月内</option>
+            <option value="4">4 月内</option>
+            <option value="6">6 月内</option>
+          </select>
+        </label>
+        <label class="filter-wrap">
+          <span>最高费用</span>
+          <select id="fee-max-filter">
+            <option value="">不限</option>
+            <option value="0">0 美元</option>
+            <option value="100">100 美元</option>
+            <option value="300">300 美元</option>
+            <option value="1000">1000 美元</option>
+          </select>
+        </label>
+        <label class="toggle-wrap">
+          <span>限定</span>
+          <label class="toggle-line">
+            <input id="finance-only" type="checkbox" />
+            <span>只看偏金融</span>
+          </label>
+        </label>
+        <label class="toggle-wrap">
+          <span>收紧</span>
+          <label class="toggle-line">
+            <input id="strict-only" type="checkbox" />
+            <span>只看主榜</span>
+          </label>
+        </label>
+        <div class="action-wrap">
+          <span>操作</span>
+          <button id="reset-filters" type="button" class="ghost-button">清空筛选</button>
+        </div>
+      </section>
+
+      <section class="snapshot-strip" id="snapshot"></section>
+
+      <section class="panel leaderboard-panel">
+        <div class="panel-head compact-head">
+          <h2 id="leaderboard-title">毕业主榜</h2>
+          <p>规则: 无源冲突 · 有外审时间 · 难度不过高</p>
+        </div>
+        <div class="leaderboard-list" id="leaderboard-list"></div>
+      </section>
+
+      <section class="catalog">
+        <div class="catalog-head">
+          <h2>全量结果</h2>
+          <p id="catalog-count"></p>
+        </div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </section>
+    </main>
+    <script src="./app.js" type="module"></script>
+  </body>
+  </html>
